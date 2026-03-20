@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>學習歷程檔案攻略 — 108課綱升學完全指南</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --parchment: #ede6d6;
+    --ink: #1a1208;
+    --navy: #0f2040;
+    --gold: #c8933a;
+    --gold-light: #e8b96a;
+    --red-accent: #c0392b;
+    --sage: #5a7a5c;
+    --warm-gray: #8a7f70;
+    --border: #d4c9b0;
+    --section-bg: #faf7f2;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans TC', sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--navy);
+    color: white;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,147,58,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(90,122,92,0.1) 0%, transparent 50%);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+  }
+
+  .hero-left {
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    font-weight: 500;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.15;
+    color: white;
+    margin-bottom: 28px;
+  }
+
+  .hero-title span {
+    color: var(--gold-light);
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .hero-desc {
+    font-size: 17px;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.9;
+    max-width: 480px;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+  }
+
+  .stat {
+    border-left: 2px solid var(--gold);
+    padding-left: 16px;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-right {
+    background: rgba(255,255,255,0.04);
+    border-left: 1px solid rgba(255,255,255,0.08);
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-modules {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .hero-module {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: block;
+  }
+
+  .hero-module:hover {
+    background: rgba(200,147,58,0.15);
+    border-color: rgba(200,147,58,0.4);
+    transform: translateY(-2px);
+  }
+
+  .module-icon {
+    font-size: 1.6rem;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .module-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 6px;
+    font-family: 'Noto Serif TC', serif;
+  }
+
+  .module-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.6;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(200,147,58,0.3);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding: 0 24px;
+  }
+
+  .nav-item {
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+    cursor: pointer;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .nav-item:hover, .nav-item.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  /* SECTIONS */
+  .section {
+    padding: 80px 40px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-alt {
+    background: var(--section-bg);
+    max-width: none;
+  }
+
+  .section-alt .section-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 40px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 16px;
+    line-height: 1.25;
+  }
+
+  .section-subtitle {
+    font-size: 16px;
+    color: var(--warm-gray);
+    margin-bottom: 48px;
+    max-width: 640px;
+    line-height: 1.9;
+  }
+
+  /* CARDS */
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px 28px;
+    position: relative;
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(15,32,64,0.1);
+    border-color: var(--gold);
+  }
+
+  .card-number {
+    position: absolute;
+    top: -16px;
+    left: 28px;
+    background: var(--gold);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+
+  .card-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+
+  .card-text {
+    font-size: 14px;
+    color: var(--warm-gray);
+    line-height: 1.85;
+  }
+
+  /* PRINCIPLE SECTION */
+  .principles-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .principle-card {
+    border-radius: 20px;
+    padding: 36px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .principle-card.positive {
+    background: linear-gradient(135deg, #0f2040 0%, #1a3a6b 100%);
+    color: white;
+  }
+
+  .principle-card.negative {
+    background: linear-gradient(135deg, #7a1a10 0%, #c0392b 100%);
+    color: white;
+  }
+
+  .principle-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 24px;
+  }
+
+  .positive .principle-badge { background: rgba(200,147,58,0.3); color: var(--gold-light); }
+  .negative .principle-badge { background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.8); }
+
+  .principle-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .principle-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .principle-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .positive .principle-dot { background: var(--gold); color: white; }
+  .negative .principle-dot { background: rgba(255,255,255,0.2); color: white; }
+
+  .principle-text {
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.9);
+  }
+
+  .principle-title-card {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: white;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    margin-top: 48px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 110px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--gold), var(--sage));
+  }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+    position: relative;
+  }
+
+  .timeline-year {
+    text-align: right;
+    padding-top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold);
+    position: relative;
+  }
+
+  .timeline-year::after {
+    content: '';
+    position: absolute;
+    right: -28px;
+    top: 27px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--gold);
+    border: 3px solid var(--cream);
+    box-shadow: 0 0 0 2px var(--gold);
+  }
+
+  .timeline-content {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    border-left: 4px solid var(--gold);
+  }
+
+  .timeline-content h4 {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+
+  .timeline-content p {
+    font-size: 13.5px;
+    color: var(--warm-gray);
+    line-height: 1.85;
+  }
+
+  .timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .tag {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  .tag-upload { background: #e8f0e8; color: var(--sage); }
+  .tag-cert { background: #fff0dc; color: #a06010; }
+  .tag-exam { background: #fde8e8; color: var(--red-accent); }
+  .tag-select { background: #e8eef8; color: var(--navy); }
+
+  /* 百字簡述 SECTION */
+  .formula-box {
+    background: var(--navy);
+    border-radius: 20px;
+    padding: 40px;
+    color: white;
+    margin: 40px 0;
+  }
+
+  .formula-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .formula-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .formula-step {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .formula-step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    opacity: 0.5;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .formula-step-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+  }
+
+  .formula-step-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+  }
+
+  /* EXAMPLE BOX */
+  .example-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+
+  .example-card {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .example-header {
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .example-header.course { background: linear-gradient(90deg, #0f2040, #1a3a6b); }
+  .example-header.activity { background: linear-gradient(90deg, #2d6a30, #3d8a40); }
+
+  .example-type {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .example-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .example-body {
+    padding: 24px;
+    background: white;
+  }
+
+  .example-title-text {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .example-content {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.85;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border-left: 3px solid var(--gold);
+    font-family: 'Noto Serif TC', serif;
+  }
+
+  .example-tags-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .etag {
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    background: #fff0dc;
+    color: #a06010;
+  }
+
+  /* REFLECTION TABS */
+  .tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 40px;
+  }
+
+  .tab-btn {
+    padding: 14px 28px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--warm-gray);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: all 0.2s;
+    font-family: 'Noto Serif TC', serif;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    letter-spacing: 0.03em;
+  }
+
+  .tab-btn:hover { color: var(--navy); }
+  .tab-btn.active { color: var(--navy); border-bottom-color: var(--gold); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* STEPS */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 8px;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 24px;
+    align-items: flex-start;
+  }
+
+  .step-marker {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+
+  .step-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .step-content {
+    padding-top: 10px;
+  }
+
+  .step-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+
+  .step-text {
+    font-size: 14px;
+    color: var(--warm-gray);
+    line-height: 1.85;
+  }
+
+  .step-tip {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #fff9ec;
+    border-radius: 8px;
+    border-left: 3px solid var(--gold);
+    font-size: 13px;
+    color: #7a5500;
+    line-height: 1.7;
+  }
+
+  /* OPQ */
+  .opq-layout {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+  }
+
+  .opq-card {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .opq-header {
+    padding: 28px 24px 20px;
+    text-align: center;
+  }
+
+  .opq-header.o { background: linear-gradient(135deg, #1a2f50, #2a4a7f); }
+  .opq-header.p { background: linear-gradient(135deg, #3d2010, #7a3a15); }
+  .opq-header.q { background: linear-gradient(135deg, #1a3520, #2d6030); }
+
+  .opq-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: white;
+    opacity: 0.25;
+    line-height: 1;
+    position: absolute;
+    right: 20px;
+    top: 16px;
+  }
+
+  .opq-header { position: relative; }
+
+  .opq-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: white;
+    background: rgba(255,255,255,0.15);
+    margin-bottom: 10px;
+  }
+
+  .opq-title-text {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+  }
+
+  .opq-body {
+    padding: 24px;
+    background: white;
+  }
+
+  .opq-body ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .opq-body li {
+    font-size: 13.5px;
+    color: var(--warm-gray);
+    line-height: 1.75;
+    padding-left: 18px;
+    position: relative;
+  }
+
+  .opq-body li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .opq-warning {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fff3cd;
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: #856404;
+    line-height: 1.65;
+  }
+
+  /* AI SECTION */
+  .ai-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 40px;
+  }
+
+  .ai-allowed, .ai-forbidden {
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .ai-allowed { background: #f0f7f0; border: 2px solid #b8d8b8; }
+  .ai-forbidden { background: #fdf0f0; border: 2px solid #d8b8b8; }
+
+  .ai-section-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ai-allowed .ai-section-title { color: #2d6030; }
+  .ai-forbidden .ai-section-title { color: #7a1a10; }
+
+  .ai-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .ai-list li {
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--ink);
+    padding-left: 22px;
+    position: relative;
+  }
+
+  .ai-allowed li::before { content: '✓'; position: absolute; left: 0; color: #2d6030; font-weight: 700; }
+  .ai-forbidden li::before { content: '✗'; position: absolute; left: 0; color: #7a1a10; font-weight: 700; }
+
+  .ai-levels {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .ai-level {
+    border-radius: 12px;
+    padding: 20px 16px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--border);
+  }
+
+  .ai-level-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ai-level-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+
+  .ai-level-text {
+    font-size: 12px;
+    color: var(--warm-gray);
+    line-height: 1.65;
+  }
+
+  /* CAPACITY TABLE */
+  .capacity-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 40px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .capacity-table th {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 16px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    letter-spacing: 0.05em;
+  }
+
+  .capacity-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--ink);
+    border-bottom: 1px solid var(--border);
+    line-height: 1.7;
+    vertical-align: top;
+  }
+
+  .capacity-table tr:last-child td { border-bottom: none; }
+  .capacity-table tr:nth-child(even) td { background: var(--section-bg); }
+
+  .cap-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    background: #fff0dc;
+    color: #a06010;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 48px 24px;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  footer strong {
+    color: var(--gold-light);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 20px 0 40px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 60px 24px; }
+    .section { padding: 60px 20px; }
+    .principles-layout, .example-grid, .ai-grid { grid-template-columns: 1fr; }
+    .opq-layout { grid-template-columns: 1fr; }
+    .formula-steps { grid-template-columns: 1fr; }
+    .ai-levels { grid-template-columns: repeat(2, 1fr); }
+    .timeline::before { left: 60px; }
+    .timeline-item { grid-template-columns: 60px 1fr; gap: 20px; }
+  }
+
+  /* SCROLL ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: var(--gold);
+    z-index: 200;
+    transition: width 0.1s;
+    width: 0%;
+  }
+
+  .highlight-box {
+    background: linear-gradient(135deg, #fff8ec, #fff3dc);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 14.5px;
+    color: var(--ink);
+    line-height: 1.85;
+  }
+
+  .highlight-box strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">108課綱 · 升學完全指南</div>
+      <h1 class="hero-title">
+        學習歷程檔案<br>
+        <span>撰寫攻略</span>
+      </h1>
+      <p class="hero-desc">
+        從系統規範、時程策略、教授審查心理，到百字簡述黃金公式與 O-P-Q 宏觀架構，
+        一份讓你在申請入學中脫穎而出的完整指南。
+      </p>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3件</div>
+          <div class="stat-label">課程學習成果上限</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">10件</div>
+          <div class="stat-label">多元表現勾選上限</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">100字</div>
+          <div class="stat-label">簡述字數嚴格上限</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div style="font-size:12px;letter-spacing:0.2em;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:20px;">六大攻略維度</div>
+      <div class="hero-modules">
+        <a href="#system" class="hero-module">
+          <span class="module-icon">📋</span>
+          <div class="module-title">系統規範</div>
+          <div class="module-desc">容量限制、件數規定與防呆機制</div>
+        </a>
+        <a href="#timeline" class="hero-module">
+          <span class="module-icon">📅</span>
+          <div class="module-title">時程規劃</div>
+          <div class="module-desc">高一到高三的戰略節奏</div>
+        </a>
+        <a href="#principles" class="hero-module">
+          <span class="module-icon">🎓</span>
+          <div class="module-title">三重二不</div>
+          <div class="module-desc">教授審查心理與評量基準</div>
+        </a>
+        <a href="#brief" class="hero-module">
+          <span class="module-icon">✍️</span>
+          <div class="module-title">百字簡述</div>
+          <div class="module-desc">黃金公式與實戰範例</div>
+        </a>
+        <a href="#reflection" class="hero-module">
+          <span class="module-icon">💡</span>
+          <div class="module-title">學習反思</div>
+          <div class="module-desc">五步驟法與 ORID 框架</div>
+        </a>
+        <a href="#opq" class="hero-module">
+          <span class="module-icon">🗺</span>
+          <div class="module-title">OPQ 自述</div>
+          <div class="module-desc">就讀動機與讀書計畫策略</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-item active" onclick="scrollToSection('system')">系統規範</div>
+  <div class="nav-item" onclick="scrollToSection('timeline')">時程規劃</div>
+  <div class="nav-item" onclick="scrollToSection('principles')">三重二不原則</div>
+  <div class="nav-item" onclick="scrollToSection('brief')">百字簡述</div>
+  <div class="nav-item" onclick="scrollToSection('reflection')">學習反思</div>
+  <div class="nav-item" onclick="scrollToSection('opq')">OPQ 自述</div>
+  <div class="nav-item" onclick="scrollToSection('design')">排版設計</div>
+  <div class="nav-item" onclick="scrollToSection('ai')">AI 倫理規範</div>
+</nav>
+
+<!-- SECTION 1: 系統規範 -->
+<section id="system" class="section">
+  <div class="section-label">01 · 系統架構</div>
+  <h2 class="section-title">先搞懂規則，再談策略</h2>
+  <p class="section-subtitle">學習歷程檔案分為五大類別，每類別都有嚴格的格式與容量限制。在大量心血付出前，必須確保所有檔案能順利上傳至中央資料庫。</p>
+  <div class="divider"></div>
+
+  <table class="capacity-table fade-up">
+    <thead>
+      <tr>
+        <th>類別</th>
+        <th>內容說明</th>
+        <th>普通大學上限</th>
+        <th>科技大學上限</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>修課紀錄</strong></td>
+        <td>三年各學期科目、學分與成績（校方統一上傳）</td>
+        <td><span class="cap-badge">系統自動建檔</span></td>
+        <td><span class="cap-badge">系統自動建檔</span></td>
+      </tr>
+      <tr>
+        <td><strong>課程學習成果</strong></td>
+        <td>課堂作業、專題報告、實驗紀錄、實作成果<br>（需任課教師認證）</td>
+        <td>文件 <span class="cap-badge">4MB</span><br>影音 <span class="cap-badge">10MB</span></td>
+        <td><span class="cap-badge">4MB</span></td>
+      </tr>
+      <tr>
+        <td><strong>多元表現</strong></td>
+        <td>幹部經歷、志願服務、競賽參與、檢定證照、自主學習計畫</td>
+        <td>文件 <span class="cap-badge">4MB</span><br>影音 <span class="cap-badge">10MB</span></td>
+        <td><span class="cap-badge">4MB</span></td>
+      </tr>
+      <tr>
+        <td><strong>多元表現綜整心得</strong>（N/D1）</td>
+        <td>針對所勾選多元表現進行全局統整與反思</td>
+        <td><span class="cap-badge">5MB</span></td>
+        <td><span class="cap-badge">5MB</span></td>
+      </tr>
+      <tr>
+        <td><strong>學習歷程自述</strong>（OPQ/D2）</td>
+        <td>高中學習反思(O)、就讀動機(P)、未來規劃(Q)</td>
+        <td><span class="cap-badge">5MB</span></td>
+        <td><span class="cap-badge">5MB</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="card-grid" style="margin-top:48px;">
+    <div class="card fade-up">
+      <div class="card-number">!</div>
+      <span class="card-icon">⚠️</span>
+      <div class="card-title">勾選件數限制</div>
+      <div class="card-text">進入個人申請第二階段時，<strong>課程學習成果最多只能勾選 3 件</strong>，<strong>多元表現最多只能勾選 10 件</strong>。這是不可超越的硬性上限，逼你必須做出取捨，策展而非堆疊。</div>
+    </div>
+    <div class="card fade-up">
+      <div class="card-number">!</div>
+      <span class="card-icon">🔐</span>
+      <div class="card-title">教師認證是關鍵</div>
+      <div class="card-text">課程學習成果上傳後，必須點選「送出」等待教師認證。若未按送出，教師端顯示「尚未送出」，等同無效。<strong>主動確認教師認證狀態是你的責任。</strong></div>
+    </div>
+    <div class="card fade-up">
+      <div class="card-number">!</div>
+      <span class="card-icon">📆</span>
+      <div class="card-title">收訖明細確認不可逾期</div>
+      <div class="card-text">每學期末系統開放「收訖明細確認」，資料錯誤必須在截止前回報。<strong>一旦錯過，錯誤資料將被永久封存</strong>，對高三升學造成不可逆的影響。</div>
+    </div>
+  </div>
+
+  <div class="highlight-box fade-up" style="margin-top:32px;">
+    💡 <strong>實務提醒：</strong>每學期上傳課程學習成果通常限制 6 件（單科最多 3 件）。建議在學期中開始整理，而非期末倉促趕工。勾選模式與自行上傳模式只能擇一，且自行合併上傳的單一 PDF 容量上限為 <strong>5MB</strong>。
+  </div>
+</section>
+
+<!-- SECTION 2: 時程規劃 -->
+<div class="section-alt" id="timeline">
+  <div class="section-inner">
+    <div class="section-label">02 · 時程戰略</div>
+    <h2 class="section-title">三年馬拉松的節奏管理</h2>
+    <p class="section-subtitle">學習歷程建置是長達三年的工程。掌握各學期關鍵時程，才能在高三衝刺期不至於手忙腳亂。</p>
+    <div class="divider"></div>
+
+    <div class="timeline">
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">高一</div>
+        <div class="timeline-content">
+          <h4>📚 探索期：奠基學習軌跡</h4>
+          <p>開始累積課程學習成果，每學期結束前完成上傳與教師認證確認。多元表現持續記錄，全年截止通常在 8 月底前。重點在於培養習慣、廣泛探索，找到有興趣的方向。</p>
+          <div class="timeline-tags">
+            <span class="tag tag-upload">📤 學期成果上傳</span>
+            <span class="tag tag-cert">✅ 教師認證確認</span>
+            <span class="tag tag-upload">🎯 多元表現累積</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">高二</div>
+        <div class="timeline-content">
+          <h4>🎯 聚焦期：確立申請方向</h4>
+          <p>開始聚焦申請科系方向，選擇與目標相關的課程與活動。高二暑假是關鍵視窗——此時應完成大部分多元表現的統整，並開始起草備審資料架構草稿，切勿留待學測後。</p>
+          <div class="timeline-tags">
+            <span class="tag tag-upload">📤 學期成果上傳</span>
+            <span class="tag tag-cert">✅ 教師認證確認</span>
+            <span class="tag tag-select">☑️ 四月勾選進中央庫</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">高三上</div>
+        <div class="timeline-content">
+          <h4>⚡ 蓄力期：完成自述框架</h4>
+          <p>完善 O-P-Q 學習歷程自述的草稿。此時的學習成果仍需上傳與認證。建議在寒假前完成所有多元表現文件整理，並完成百字簡述的初稿。</p>
+          <div class="timeline-tags">
+            <span class="tag tag-upload">📤 成果上傳認證</span>
+            <span class="tag tag-cert">✍️ OPQ 草稿完成</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item fade-up">
+        <div class="timeline-year">高三下</div>
+        <div class="timeline-content">
+          <h4>🚀 決戰期：極其緊湊的升學衝刺</h4>
+          <p>高三下學期課程成果上傳通常提早至 <strong>4 月初（如 4/6 或 4/7）</strong>。個人申請第一階段放榜約 <strong>3/31</strong>，審查資料勾選上傳視窗僅有 <strong>4/30～5/6</strong>，二階面試在 <strong>5 月中下旬</strong>。所有文件必須在開學後一個半月內完成。</p>
+          <div class="timeline-tags">
+            <span class="tag tag-exam">📝 學測放榜 2/25</span>
+            <span class="tag tag-exam">📋 個申一階放榜 3/31</span>
+            <span class="tag tag-select">☑️ 審查資料勾選 4/30-5/6</span>
+            <span class="tag tag-exam">🎤 二階面試 5月中下旬</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up">
+      🏁 <strong>最重要的時間管理策略：</strong>千萬不要等學測放榜後才開始準備備審資料。學測放榜（約 2/25）到審查資料截止（約 5/6）僅有 70 天，還要面對繁星、個申報名等多重壓力。所有文字草稿、圖表設計應在高二暑假至高三上學期期間完成。
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: 三重二不 -->
+<section id="principles" class="section">
+  <div class="section-label">03 · 審查心理學</div>
+  <h2 class="section-title">從教授視角逆向工程</h2>
+  <p class="section-subtitle">大學招聯會彙整出「三重二不」原則，這不是公關辭令，而是教授評分量尺的底層邏輯。先理解他們在看什麼，再決定你要呈現什麼。</p>
+  <div class="divider"></div>
+
+  <div class="principles-layout fade-up">
+    <div class="principle-card positive">
+      <div class="opq-letter" style="position:absolute;right:16px;top:12px;font-size:3rem;opacity:0.1;">✓</div>
+      <div class="principle-badge">三重——教授最重視的</div>
+      <div class="principle-title-card">這三件事，讓你加分</div>
+      <ul class="principle-list">
+        <li class="principle-item">
+          <div class="principle-dot">重</div>
+          <div class="principle-text"><strong style="color:var(--gold-light)">核心素養展現</strong><br>不是背誦知識，而是將知識轉化為解決問題的能力：批判思考、邏輯推理、跨域整合。</div>
+        </li>
+        <li class="principle-item">
+          <div class="principle-dot">重</div>
+          <div class="principle-text"><strong style="color:var(--gold-light)">校內學習活動</strong><br>任課教師嚴格認證的校內報告，遠比花大錢的海外營隊更有說服力。校內活動最能反映真實學習潛力。</div>
+        </li>
+        <li class="principle-item">
+          <div class="principle-dot">重</div>
+          <div class="principle-text"><strong style="color:var(--gold-light)">真實性與自主準備</strong><br>教授渴望看到真實的思考軌跡，甚至包含失敗的經驗。過度包裝或代工資料，在面試時必然原形畢露。</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="principle-card negative">
+      <div class="opq-letter" style="position:absolute;right:16px;top:12px;font-size:3rem;opacity:0.1;">✗</div>
+      <div class="principle-badge">二不——教授不這樣看</div>
+      <div class="principle-title-card">這兩件事，不用焦慮</div>
+      <ul class="principle-list">
+        <li class="principle-item">
+          <div class="principle-dot">不</div>
+          <div class="principle-text"><strong style="color:rgba(255,255,255,0.9)">不是所有項次都要有</strong><br>大學重視多面向參採，鼓勵你在特定領域展現獨特賣點。深耕幾項高度相關的代表作，遠勝於面面俱到的泛泛涉獵。</div>
+        </li>
+        <li class="principle-item">
+          <div class="principle-dot">不</div>
+          <div class="principle-text"><strong style="color:rgba(255,255,255,0.9)">不是以量取勝</strong><br>與其羅列五十張毫無關聯的參賽證明，不如深刻剖析一次長期專題的心路歷程。從經驗中「提煉價值」的後設認知，才是大學真正在評估的能力。</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:48px;">
+    <h3 style="font-family:'Noto Serif TC',serif;font-size:1.25rem;font-weight:900;color:var(--navy);margin-bottom:24px;">教授的三大質性評估向度</h3>
+    <div class="card-grid">
+      <div class="card fade-up">
+        <span class="card-icon">📊</span>
+        <div class="card-title">專業向度（學科潛能）</div>
+        <div class="card-text">教授會觀察你的學科成績軌跡是否與申請科系相關。以食科系為例，審查委員特別看重生物、化學等基礎科目表現。基礎紮實的學生，進入大學後學習成功率較高。</div>
+      </div>
+      <div class="card fade-up">
+        <span class="card-icon">🔥</span>
+        <div class="card-title">興趣向度（內在動機）</div>
+        <div class="card-text">教授會驗證你的「學習軌跡」與「就讀動機」是否具備真實連貫性。你的社團、選修、競賽，是否與申請科系產生實質交集？大學想招收出於熱情而非分數落點的學生。</div>
+      </div>
+      <div class="card fade-up">
+        <span class="card-icon">💪</span>
+        <div class="card-title">態度向度（心理韌性）</div>
+        <div class="card-text">大學充滿不確定性與開放式問題，沒有標準答案。教授最看重你在遭遇挫折時的心理素質——採取何種態度「面對並解決問題」，往往是決定評分高低的絕對關鍵。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: 百字簡述 -->
+<div class="section-alt" id="brief">
+  <div class="section-inner">
+    <div class="section-label">04 · 微觀敘事工程</div>
+    <h2 class="section-title">百字簡述：你的電梯簡報</h2>
+    <p class="section-subtitle">教授面對堆積如山的 PDF 附件時，最先看到的就是標題和這 100 字。它決定了教授是否有興趣點開詳閱附件——字字珠璣，不容浪費。</p>
+    <div class="divider"></div>
+
+    <div class="formula-box fade-up">
+      <div class="formula-title">✨ 百字簡述黃金公式（三步驟）</div>
+      <div class="formula-steps">
+        <div class="formula-step">
+          <div class="formula-step-num">①</div>
+          <div class="formula-step-title">植入專業關鍵字</div>
+          <div class="formula-step-text">開宗明義點出製作動機，並巧妙植入與申請科系高度相關的專業詞彙，瞬間喚起教授的學術共鳴</div>
+        </div>
+        <div class="formula-step">
+          <div class="formula-step-num">②</div>
+          <div class="formula-step-title">數據化呈現事實</div>
+          <div class="formula-step-text">用「時間區間」、「樣本數量」、「成長比率」取代「非常努力」、「大獲成功」等空泛形容詞</div>
+        </div>
+        <div class="formula-step">
+          <div class="formula-step-num">③</div>
+          <div class="formula-step-title">一句話精煉成長</div>
+          <div class="formula-step-text">結尾用一句話點出關鍵收穫，直接告訴教授「我的潛力與價值在哪裡」</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="fade-up" style="font-family:'Noto Serif TC',serif;font-size:1.2rem;font-weight:900;color:var(--navy);margin-bottom:24px;">實戰範例對照解析</h3>
+    <div class="example-grid fade-up">
+      <div class="example-card">
+        <div class="example-header course">
+          <div>
+            <div class="example-type">課程學習成果</div>
+            <div class="example-name">目標：歷史學系</div>
+          </div>
+        </div>
+        <div class="example-body">
+          <div class="example-title-text">📌 標題設計</div>
+          <div style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:12px;padding:8px 12px;background:#f0f4ff;border-radius:6px;">西方文藝復興課堂專題——「以人為本」不只是復興藝文創作</div>
+          <div class="example-title-text">💬 百字簡述內容</div>
+          <div class="example-content">「我對文藝復興時代的文化情有獨鍾，該時代的文化發展多元，且不只是在藝術與文學方面，其『以人為本』的思想更是顛覆了過往的思想潮流，在進入大學後，我計劃以此為研究方向。」</div>
+          <div class="example-tags-row">
+            <span class="etag">✓ 專業關鍵字「以人為本」</span>
+            <span class="etag">✓ 超越課本的史觀</span>
+            <span class="etag">✓ 連結未來研究方向</span>
+          </div>
+        </div>
+      </div>
+      <div class="example-card">
+        <div class="example-header activity">
+          <div>
+            <div class="example-type">多元表現</div>
+            <div class="example-name">目標：企管系</div>
+          </div>
+        </div>
+        <div class="example-body">
+          <div class="example-title-text">📌 標題設計</div>
+          <div style="font-size:13px;color:var(--navy);font-weight:700;margin-bottom:12px;padding:8px 12px;background:#f0f7f0;border-radius:6px;">羽球社社長幹部證明——社團經營：自己的社團自己創立！</div>
+          <div class="example-title-text">💬 百字簡述內容</div>
+          <div class="example-content">「我從小熱愛羽球運動，由於入學時校內沒有羽球社可以參加，我與幾位志同道合的同學便一同創立羽球社。在我們的用心經營下，創立一年後，羽球社成為了全校最多人的社團。」</div>
+          <div class="example-tags-row">
+            <span class="etag">✓ 從無到有的創業精神</span>
+            <span class="etag">✓ 量化成果「全校最多人」</span>
+            <span class="etag">✓ 展現組織領導力</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up" style="margin-top:32px;">
+      🚫 <strong>常見地雷：</strong>命名毫無規則、出現錯別字、內容流於流水帳、簡述文字與上傳作品明顯對不上。這些細節缺失，會直接被解讀為缺乏學術責任感。完稿後記得「刪減贅字」與「大聲朗讀」，確保語句流暢且字字珠璣。
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: 學習反思 -->
+<section id="reflection" class="section">
+  <div class="section-label">05 · 中觀敘事工程</div>
+  <h2 class="section-title">學習反思：決定錄取與否的核心</h2>
+  <p class="section-subtitle">教授真正想看的不是「你做了什麼」，而是「你從中學到什麼」以及「你如何面對並克服挑戰」。僅用 20% 篇幅描述背景，將 80% 火力集中在挑戰、解決與成長上。</p>
+  <div class="divider"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab(this, 'tab-five')">🗂 核心五步驟法</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-orid')">🔍 ORID 焦點討論法</button>
+    <button class="tab-btn" onclick="switchTab(this, 'tab-examples')">💡 實務範例解析</button>
+  </div>
+
+  <div id="tab-five" class="tab-content active fade-up">
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker">
+          <div class="step-num">1</div>
+          <div class="step-label">Step</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">情境描述（Description）</div>
+          <div class="step-text">簡明扼要交代活動或課程的背景、任務性質與你扮演的角色。目的是為讀者建立認知框架。</div>
+          <div class="step-tip">⏱ 只用 20% 字數。這段要短，後面才是重頭戲。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:var(--red-accent);">
+          <div class="step-num">2</div>
+          <div class="step-label">Step</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">挑戰與困境（Challenge）</div>
+          <div class="step-text">這是整篇反思的靈魂。沒有困難的經歷往往缺乏成長的張力。直球對決過程中的失敗與挫折：實驗變數失控？程式碼無限報錯？團隊溝通嫌隙？</div>
+          <div class="step-tip">💥 勇敢寫出失敗。教授不是要看完美的人，而是真實面對困難的人。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:var(--sage);">
+          <div class="step-num">3</div>
+          <div class="step-label">Step</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">解決方法（Action）</div>
+          <div class="step-text">具體展現你的行動力與資源調度能力。查閱了哪些文獻？如何重新調整實驗參數？如何運用同理心進行團隊溝通的重塑？</div>
+          <div class="step-tip">🔧 越具體越好。說「查閱 Stack Overflow 並自學 Selenium」遠優於「上網查找資料」。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:#6a4c93;">
+          <div class="step-num">4</div>
+          <div class="step-label">Step</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">收穫與成長（Learning）</div>
+          <div class="step-text">將抽象經驗具體化為可遷移的學習成果，區分「硬實力」（Python Selenium、光譜儀操作）與「軟實力」（跨部門協調、心理復原力）。</div>
+          <div class="step-tip">🌱 這是你的「潛力聲明」。用精煉的語言說明你獲得了什麼能力。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:var(--gold);">
+          <div class="step-num">5</div>
+          <div class="step-label">Step</div>
+        </div>
+        <div class="step-content">
+          <div class="step-title">未來連結（Connection）</div>
+          <div class="step-text">將此次成長視為未來進入目標科系深造的基石，證明你的特質與該系高度契合，完成完美的邏輯閉環。</div>
+          <div class="step-tip">🔗 不要只說「因此我想念XX系」。要說明「這次經驗的第X個能力，正是XX系第Y門課所需要的基礎」。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-orid" class="tab-content fade-up">
+    <div class="card-grid" style="grid-template-columns: repeat(2,1fr);">
+      <div class="card" style="border-top:4px solid var(--navy);">
+        <div class="card-title" style="font-size:1.5rem;margin-bottom:4px;font-family:'Playfair Display',serif;color:var(--navy);">O</div>
+        <div class="card-title">Objective 客觀事實</div>
+        <div class="card-text">抽離情緒，如實陳述這項專題產出了何種具體的量化數據或質性報告。只說事實，不加評論。</div>
+      </div>
+      <div class="card" style="border-top:4px solid #e07b39;">
+        <div class="card-title" style="font-size:1.5rem;margin-bottom:4px;font-family:'Playfair Display',serif;color:#e07b39;">R</div>
+        <div class="card-title">Reflective 主觀感受</div>
+        <div class="card-text">誠實面對學習過程中的情緒起伏。在哪個時間節點感受到最大的挫折、驚訝或靈光乍現？情感的真實流露能大幅提升文章感染力。</div>
+      </div>
+      <div class="card" style="border-top:4px solid #8b5cf6;">
+        <div class="card-title" style="font-size:1.5rem;margin-bottom:4px;font-family:'Playfair Display',serif;color:#8b5cf6;">I</div>
+        <div class="card-title">Interpretive 意義詮釋</div>
+        <div class="card-text">ORID 的精髓。從事實與感受中萃取普世價值或學科本質。例：「科學探究的本質在於對異常數據保持高度懷疑，而非竄改數據迎合課本答案」。</div>
+      </div>
+      <div class="card" style="border-top:4px solid var(--sage);">
+        <div class="card-title" style="font-size:1.5rem;margin-bottom:4px;font-family:'Playfair Display',serif;color:var(--sage);">D</div>
+        <div class="card-title">Decisional 未來決定</div>
+        <div class="card-text">這項深刻啟發將如何改變你未來的行為模式？它如何強化了你報考該系所的堅定信念？以行動承諾作為結尾。</div>
+      </div>
+    </div>
+    <div class="highlight-box" style="margin-top:24px;">
+      💡 <strong>何時用 ORID？</strong>當任務性質較為抽象，或你希望呈現更具哲學深度的剖析時，ORID 框架是絕佳鷹架，引導思考由具體事實層層深入至未來決定，適合自主學習或深度探究型的作品反思。
+    </div>
+  </div>
+
+  <div id="tab-examples" class="tab-content fade-up">
+    <div class="steps">
+      <div class="step">
+        <div class="step-marker" style="background:#1a5276;width:64px;height:64px;border-radius:12px;font-size:1.5rem;">🧪</div>
+        <div class="step-content">
+          <div class="step-title">範例一：科學實驗類（化學平衡移動）</div>
+          <div class="step-text">學生坦承測得數值與課本理論完全相反（挑戰）→ 退回重新檢查滴定管潔淨度，發現環境溫度是干擾變數（行動）→ 領悟科學探究不只追求標準答案，更重要的是面對異常時的懷疑與嚴謹精神（成長）→ 論述此態度正是進入化學系從事高階研究所不可或缺的基礎（連結）。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:#1a5276;width:64px;height:64px;border-radius:12px;font-size:1.5rem;">💻</div>
+        <div class="step-content">
+          <div class="step-title">範例二：自主學習類（Python 爬蟲分析社群媒體）</div>
+          <div class="step-text">程式碼不斷報錯、網頁結構頻繁更動（挑戰）→ 透過 Stack Overflow 和影音教學自學 Selenium 模組（行動）→ 領悟資訊科學的真正競爭力在於「面對未知持續更新自學」的迭代能力（成長）→ 這份體悟強烈驅使他進入資工系，解決社會資訊不對稱的痛點（連結）。</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-marker" style="background:#1a5276;width:64px;height:64px;border-radius:12px;font-size:1.5rem;">🎵</div>
+        <div class="step-content">
+          <div class="step-title">範例三：社團幹部類（熱舞社成果發表籌備）</div>
+          <div class="step-text">組員因練習超載產生口角，引發退社危機（挑戰）→ 不採強勢鎮壓，而是一對一個別面談，深入了解學業壓力後重新調度排練進度（行動）→ 理解卓越領導者更需要「共感同理心」與「資源協調能力」（成長）→ 這種以人為本的管理思維，正是未來進入管理類科系所需要的核心素養（連結）。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: OPQ -->
+<div class="section-alt" id="opq">
+  <div class="section-inner">
+    <div class="section-label">06 · 宏觀戰略架構</div>
+    <h2 class="section-title">O-P-Q：學習歷程自述的靈魂</h2>
+    <p class="section-subtitle">O-P-Q 架構是整套備審資料的大腦，負責統籌所有細部證據。核心邏輯是向審查委員證明：「過去的我造就了現在的我，因此我完全符合貴系期待的未來的我。」</p>
+    <div class="divider"></div>
+
+    <div class="opq-layout fade-up">
+      <div class="opq-card">
+        <div class="opq-header o">
+          <div class="opq-letter">O</div>
+          <div class="opq-badge">段落 O</div>
+          <div class="opq-title-text">高中學習歷程反思<br>Reflection</div>
+        </div>
+        <div class="opq-body">
+          <ul>
+            <li>從三年浩瀚經歷中「提煉價值」，而非流水帳的個人傳記</li>
+            <li>跨域整合不同活動，找出共同形塑的底層能力</li>
+            <li>展現知識整合的高度抽象化能力</li>
+            <li>這是 P 段落就讀動機的有力鋪墊</li>
+          </ul>
+          <div class="opq-warning">⚠️ 最不願看到的：將獎狀證書逐一條列。教授要看成長脈絡，不是清單。</div>
+        </div>
+      </div>
+      <div class="opq-card">
+        <div class="opq-header p">
+          <div class="opq-letter">P</div>
+          <div class="opq-badge">段落 P</div>
+          <div class="opq-title-text">就讀動機<br>Motivation</div>
+        </div>
+        <div class="opq-body">
+          <ul>
+            <li>必須具備「排他性」：為何非貴校系不可？</li>
+            <li>緊密連結 O 段落中提煉出的核心能力</li>
+            <li>具體點出該系特定課程模組或教授的研究領域</li>
+            <li>完全捨棄「師資優良、設備新穎」等罐頭評語</li>
+          </ul>
+          <div class="opq-warning">⚠️ 致命錯誤：動機寫得放諸四海皆準，任何科系都能套用。</div>
+        </div>
+      </div>
+      <div class="opq-card">
+        <div class="opq-header q">
+          <div class="opq-letter">Q</div>
+          <div class="opq-badge">段落 Q</div>
+          <div class="opq-title-text">讀書計畫與生涯規劃<br>Future Plan</div>
+        </div>
+        <div class="opq-body">
+          <ul>
+            <li><strong>短期</strong>：評估高中與大學的學科落差，提具體彌補方案（如微積分先修、語言檢定目標）</li>
+            <li><strong>中期</strong>：大一基礎奠基 → 大二三選修專精 → 大四實驗室/交換計畫</li>
+            <li><strong>長期</strong>：產業規劃、專業證照、碩博士願景，說明如何對社會痛點提出解方</li>
+          </ul>
+          <div class="opq-warning">⚠️ 必須具備時間序列的層次感，絕非空泛口號。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up" style="margin-top:32px;">
+      🧵 <strong>O-P-Q 的終極目標：</strong>猶如一條絲線，將三年來零散的珍珠（學習成果）串聯成一條具備強烈說服力、邏輯連貫且閃耀個人光芒的項鍊。多元表現綜整心得（N/D1）建議控制在 750-800 字，圖片至多 3 張，同樣以此邏輯貫穿。
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: 排版設計 -->
+<section id="design" class="section">
+  <div class="section-label">07 · 視覺傳達美學</div>
+  <h2 class="section-title">排版：降低教授的認知負荷</h2>
+  <p class="section-subtitle">排版的最高指導原則不是「花俏」，而是「極大化降低審查者的認知負荷」。讓教授能快速找到重點，是你的責任。</p>
+  <div class="divider"></div>
+
+  <div class="card-grid fade-up">
+    <div class="card">
+      <span class="card-icon">📐</span>
+      <div class="card-title">對齊與流暢動線</div>
+      <div class="card-text">繁體中文左至右閱讀，段落堅守「置左對齊」或「左右對齊」。運用字體大小與粗細建立標題層次（H1/H2/H3），自然引導視線流動，絕對避免文字參差不齊。</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌿</span>
+      <div class="card-title">留白的呼吸感</div>
+      <div class="card-text">版面越滿不代表內容越豐富，這是大迷思。段落間必須保留足夠行距，頁面邊界設定寬裕留白。空白不是浪費，而是讓焦點集中於核心論述的魔法。</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🎨</span>
+      <div class="card-title">色彩計畫的克制</div>
+      <div class="card-text">採用單一主色調（如海軍藍、深石墨灰）搭配灰階作為基調。僅在強調關鍵數據、核心反思或小標題時，謹慎使用對比色。乾淨清晰勝過繽紛華麗。</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <div class="card-title">圖表並茂的視覺化</div>
+      <div class="card-text">並排「初期失敗的草稿圖」與「修正後的最終成果」，比八百字文字更具說服力。這種「證據導向」的對比視覺化，能讓教授一目了然你的成長幅度。</div>
+    </div>
+  </div>
+
+  <div class="highlight-box fade-up" style="margin-top:32px;">
+    🛠 <strong>推薦工具：</strong>Canva、Microsoft Word 進階樣式、Yory 等專為學習歷程設計的線上編輯器。加入高解析度圖表後，務必確認最終輸出 PDF 檔案大小仍符合 <strong>4MB 或 5MB</strong> 的系統上限，必要時適度壓縮圖片解析度。
+  </div>
+</section>
+
+<!-- SECTION 8: AI -->
+<div class="section-alt" id="ai">
+  <div class="section-inner">
+    <div class="section-label">08 · 技術與倫理邊界</div>
+    <h2 class="section-title">GenAI 應用：輔助工具，非代工</h2>
+    <p class="section-subtitle">教育部已發布正式規範：AI 不是作弊工具，而是人機協作時代的輔助工具。但協作過程受到嚴格的學術倫理與法律約束。</p>
+    <div class="divider"></div>
+
+    <h3 class="fade-up" style="font-family:'Noto Serif TC',serif;font-weight:900;color:var(--navy);margin-bottom:24px;">教師授權的四大開放層級</h3>
+    <div class="ai-levels fade-up">
+      <div class="ai-level">
+        <div class="ai-level-num">1</div>
+        <div class="ai-level-title" style="color:var(--sage)">開放程度最高</div>
+        <div class="ai-level-text">AI 產生大綱架構，學生據此撰寫實質內容</div>
+      </div>
+      <div class="ai-level">
+        <div class="ai-level-num">2</div>
+        <div class="ai-level-title" style="color:#a06010">中度開放</div>
+        <div class="ai-level-text">學生撰寫初稿後，AI 生成補充內容再由學生修改</div>
+      </div>
+      <div class="ai-level">
+        <div class="ai-level-num">3</div>
+        <div class="ai-level-title" style="color:#a06010">有限開放</div>
+        <div class="ai-level-text">學生自行撰寫完整內容後，僅使用 AI 進行語法潤飾與錯字校對</div>
+      </div>
+      <div class="ai-level">
+        <div class="ai-level-num">4</div>
+        <div class="ai-level-title" style="color:var(--red-accent)">完全禁止</div>
+        <div class="ai-level-text">測驗即時思考能力時，禁止使用任何 AI 工具</div>
+      </div>
+    </div>
+
+    <div class="ai-grid fade-up" style="margin-top:40px;">
+      <div class="ai-allowed">
+        <div class="ai-section-title">✅ AI 的合理應用方式</div>
+        <ul class="ai-list">
+          <li>診斷數學解題過程中的錯誤模式</li>
+          <li>輔助程式碼除錯與邏輯優化</li>
+          <li>進行外語模擬對話練習</li>
+          <li>協助整理歸納龐雜的文獻資料</li>
+          <li>優化學習歷程的視覺呈現方式</li>
+          <li>提供反思框架的引導提問</li>
+        </ul>
+      </div>
+      <div class="ai-forbidden">
+        <div class="ai-section-title">❌ 絕對禁止的行為</div>
+        <ul class="ai-list">
+          <li>讓 AI 完全代替你撰寫反思內容</li>
+          <li>使用 AI 生成的虛假數據或圖表</li>
+          <li>將他人個資或敏感資訊輸入 AI</li>
+          <li>使用 AI 生成的內容未進行事實查核</li>
+          <li>不揭露 AI 協作事實卻以自身名義提交</li>
+          <li>利用 AI 侵犯他人著作權素材</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="highlight-box fade-up" style="margin-top:32px;">
+      📜 <strong>責任聲明書與引註格式：</strong>提交含 AI 協作成分的檔案時，需正式填寫並簽署「責任聲明書」，且需依 APA 格式在文末列明 AI 工具引用資訊（如：OpenAI, 2025, ChatGPT (Mar 14 version), 對話網址）。未成年學生通常還需法定代理人共同簽署。<br><br>
+      記住：你的個人自主思維、創造力軌跡與真實反思，是任何演算法都無法取代的無價核心。
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div style="max-width:600px;margin:0 auto;">
+    <div style="font-family:'Noto Serif TC',serif;font-size:1.2rem;font-weight:700;color:var(--gold-light);margin-bottom:16px;">學習歷程檔案攻略指南</div>
+    <p>本指南內容依據<strong>教育部 108 課綱規範</strong>、大學招聯會「三重二不」原則、<br>
+    以及 GenAI 使用注意事項整理而成。實際制度規定以各校公告為準。</p>
+    <div style="margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;color:rgba(255,255,255,0.3);">
+      撰寫學習歷程的漫長過程，本質上是一場深刻的自我對話。<br>
+      當你真正專注於梳理自身的學習脈絡時，這份檔案將成為你最有力的憑證。
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+    document.getElementById('progressBar').style.width = scrolled + '%';
+  });
+
+  // Scroll to section
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  // Tab switching
+  function switchTab(btn, tabId) {
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    tabs.forEach(t => t.classList.remove('active'));
+    contents.forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.getElementById(tabId);
+    if (target) {
+      target.classList.add('active');
+    }
+  }
+
+  // Fade up on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav active state on scroll
+  const sections = ['system','timeline','principles','brief','reflection','opq','design','ai'];
+  const navItems = document.querySelectorAll('.nav-item');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 100) current = id;
+    });
+    navItems.forEach((item, i) => {
+      item.classList.toggle('active', sections[i] === current);
+    });
+  });
+</script>
+</body>
+</html>
